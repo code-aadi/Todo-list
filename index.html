@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+    *:focus {
+    outline: none;
+}
+    body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease-in-out;
+        
+    }
+    h1{
+       text-align: center;
+                    transition: all 0.3s ease-in-out;
+        color: #1E293B;
+
+    
+    }
+    .inp{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 60px;
+    }
+    .submit{
+       width: 62vw;
+    height: 50px;
+    padding-left: 10px;
+        border-radius: 5px;
+
+
+    }
+.btn-add{
+   padding: 10px 27px;
+    font-size: clamp(16px, 4vw, 22px);
+    background-color: #e50914;
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+
+.list-items{
+    background-color: #FFFFFF;
+    min-height: 300px;
+    padding-top: 10px;
+    margin: 80px auto;
+    font-size: 25px;
+    color: #1E293B;
+    font-weight: 600;
+    border: 2px solid #E2E8F0;
+      transition: all 0.3s ease-in-out;
+      position: relative;
+width: 95vw;
+    
+   
+}
+.error{
+    outline: 2px solid red;
+    border: none;
+
+    
+    
+}
+input::placeholder{
+   font-size: 20px;
+  
+   
+
+}
+.popup{
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  transform: translate(220px,5px);
+   color: red;
+   font-size: 13px; 
+}
+
+.pop{
+    display: none;
+}
+
+input{
+font-size: 20px;
+border: 2px solid #E2E8F0;
+ transition: all 0.3s ease-in-out;
+ 
+
+}
+.mode{
+    
+    border-radius: 13px;
+    padding: 10px;
+    font-size: clamp(12px, 3vw, 16px);
+    border: none;
+      transition: all 0.3s ease-in-out;
+   cursor: pointer;
+}
+
+.mode-container{
+  display: flex;
+  justify-content: flex-end;
+}
+.locked{
+    pointer-events: none;
+}
+
+
+
+ol{
+    display: flex;
+    flex-direction: column;
+}
+.task.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+  order: 1; 
+}
+
+li{
+     transition: all 1s ease;
+     list-style: none;
+     position: relative;
+         margin-bottom: -15px;
+    margin-top: 40px;
+}
+.delete{
+   transform: scale(0.7);
+    position: absolute;
+    top: -7px;
+    left: 83%;
+    transition: all 0.3s ease-in;
+}
+.checkbox{
+    transform: scale(2);
+    margin-right: 2.4%
+}
+
+.edit-btn{
+    transform: scale(0.7);
+}
+.search-task{
+    display: block;
+    width: 90%;
+    margin: auto;
+    padding: 5px;
+    border-radius: 50px;
+    padding-left: 40px;
+    background-color: transparent;
+    background-image: url(magnifying-glass.png);
+    background-repeat: no-repeat;
+      background-position: 5px center; /* Position the icon inside */
+  background-size: 28px;
+  position: absolute;
+    right: 2%;
+    
+
+
+}
+
+.search-box{
+    position: absolute;
+    width: 95%;
+}
+
+
+.search-task-darkmode-border{
+    border: 2px solid #334155;
+}
+   
+@media  screen and (max-width:786px) {
+    .inp{
+        flex-direction: column;
+        
+    }
+    .submit{
+        width: 80vw;
+    }
+
+}
+@media  screen and (max-width:550px) {
+  .checkbox{
+         margin-right: 20px;
+    margin-left: -30px;
+    transform: scale(1.5);
+  }
+ li span{
+        font-size: 22px;
+ }
+ .delete{
+    transform: scale(0.5);
+ }
+}
+@media screen and (min-width: 800px) {
+    .btn-add:hover{
+    transform: scale(1.1);
+}
+.delete:hover{
+    filter: hue-rotate(113deg);
+}
+.mode:hover{
+    transform: scale(1.1);
+}
+}
+
+
+</style>
+<body>
+  <div class="mode-container"> <button class="mode"></button></div>
+   <h1>My ToDo List</h1> 
+   <div class="inp">
+   <input class="submit" type="text" placeholder="Write your task here...." spellcheck="false">
+   <button class="btn-add" type="submit">Add</button>
+</div>
+<div class="popup pop">Please add task</div>
+   <div class="list-items"><div class="search-box"><input type="search" class="search-task" placeholder="Search Task"></div><ol></ol></div>
+   <script src="script.js"></script>
+</body>
+</html>
